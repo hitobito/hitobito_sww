@@ -77,7 +77,7 @@ describe :self_registration, js: true do
       click_button "Anmelden"
 
       expect(person.roles.map(&:type)).to eq([self_registration_role.to_s])
-      expect(current_path).to eq("#{group_person_path(group_id: group, id: person)}.html")
+      expect(current_path).to eq(group_person_path(group_id: group, id: person))
     end
 
     describe "with privacy policy" do
