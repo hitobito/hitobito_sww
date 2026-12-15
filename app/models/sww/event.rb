@@ -11,6 +11,7 @@ module Sww::Event
   included do
     self.used_attributes += [:automatic_assignment, :waiting_list]
     self.supports_applications = true
+    self.profile_only_contact_attrs -= [:birthday]
 
     def group_names
       groups.map(&:layer_group).join(", ")
