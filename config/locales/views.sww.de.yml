@@ -162,6 +162,10 @@ de:
   dropdown/people_export:
     participations: Teilnehmerliste
 
+  event:
+    participation_contact_datas:
+      profile_only_info: ""
+
   global:
     search:
       placeholder_company_name: "Organisation suchen..."
