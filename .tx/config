@@ -1,12 +1,12 @@
 [main]
 host = https://www.transifex.com
 
-[o:hitobito:p:hitobito_sww:r:models-sww]
+[o:hitobito:p:hitobito_sww:r:eb5b38487e1e5a3f8926b765e6b6560b]
 file_filter = config/locales/models.sww.<lang>.yml
 source_file = config/locales/models.sww.de.yml
 source_lang = de
 
-[o:hitobito:p:hitobito_sww:r:views-sww]
+[o:hitobito:p:hitobito_sww:r:29c993dd1dc4c769be6ab28d18529170]
 file_filter = config/locales/views.sww.<lang>.yml
 source_file = config/locales/views.sww.de.yml
 source_lang = de
