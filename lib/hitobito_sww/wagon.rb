@@ -78,9 +78,6 @@ module HitobitoSww
       JsonApiController.include Sww::JsonApiController
 
       Event::ParticipationsController.prepend Sww::Event::ParticipationsController
-      Event::ParticipationContactDatasController.prepend(
-        Sww::Event::ParticipationContactDatasController
-      )
 
       PersonResource.include Sww::PersonResource
       Oauth::ProfilesController.prepend Sww::Oauth::ProfilesController
