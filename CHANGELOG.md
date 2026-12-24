@@ -4,6 +4,7 @@
 
 * Die bisherige "Adressinformation 1" wird neu als "c/o-Adresse" geführt. Für weitere Adressangaben gibt es neu das Feld "Adresszusatz", bestehende Werte ohne c/o-Angabe werden dorthin übernommen (hitobito_sww#292)
 * Die Mitgliedernummer (`member_number`) ist neu ein eigenes, suchbares Datenbankfeld auf der Person, wird automatisch vergeben (hitobito_sww#256)
+* Titel und Text bestehender Mahnungen können mit "Mahnungstexte aktualisieren" an die aktuellen Rechnungseinstellungen angepasst werden (hitobito_sww#428)
 
 ## Version 2.10
 

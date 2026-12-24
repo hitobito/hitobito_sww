@@ -1,0 +1,10 @@
+-#  Copyright (c) 2026, Schweizer Wanderwege. This file is part of
+-#  hitobito_sww and licensed under the Affero General Public License version 3
+-#  or later. See the COPYING file at the top-level directory or at
+-#  https://github.com/hitobito/hitobito_sww.
+
+- if can?(:update, entry) && entry.payment_reminders.any?
+  = action_button(t('.update_payment_reminders'),
+    group_payment_reminder_update_path(entry.group, ids: entry.id, singular: true),
+    :'redo-alt',
+    method: :post)
