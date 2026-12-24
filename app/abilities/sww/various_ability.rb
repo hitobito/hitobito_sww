@@ -6,10 +6,18 @@
 #  https://github.com/hitobito/hitobito_sww.
 
 module Sww::VariousAbility
+  extend ActiveSupport::Concern
+
   RESTRICTED_GROUPS = [
     Group::Mitglieder,
     Group::Kontakte
   ].freeze
+
+  prepended do
+    on(JobObservation) do
+      class_side(:index).everybody_unless_only_basic_permissions_roles
+    end
+  end
 
   def everybody_unless_only_basic_permissions_roles
     super && !user.roles.all? { RESTRICTED_GROUPS.include?(_1.group.class) }
