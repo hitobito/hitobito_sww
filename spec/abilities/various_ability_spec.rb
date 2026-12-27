@@ -16,6 +16,10 @@ describe VariousAbility do
     it "hides settings" do
       is_expected.not_to be_able_to(:index, LabelFormat)
     end
+
+    it "hides job observations" do
+      is_expected.not_to be_able_to(:index, JobObservation)
+    end
   end
 
   context "Group::Benutzerkonten::Benutzerkonto" do
@@ -27,6 +31,10 @@ describe VariousAbility do
     it "hides settings" do
       is_expected.not_to be_able_to(:index, LabelFormat)
     end
+
+    it "hides job observations" do
+      is_expected.not_to be_able_to(:index, JobObservation)
+    end
   end
 
   context "Group::Benutzerkonten::Verwalter" do
@@ -37,6 +45,10 @@ describe VariousAbility do
 
     it "shows settings" do
       is_expected.to be_able_to(:index, LabelFormat)
+    end
+
+    it "shows job observations" do
+      is_expected.to be_able_to(:index, JobObservation)
     end
   end
 end
