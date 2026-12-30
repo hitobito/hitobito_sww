@@ -9,7 +9,10 @@ require "spec_helper"
 
 describe Sww::Export::Tabular::People::PeopleAddress do
   let(:person) { people(:berner_wanderer) }
-  let(:people_list) { Export::Tabular::People::PeopleAddress.new([person]) }
+  let(:user) { person }
+  let(:people_list) do
+    Export::Tabular::People::PeopleAddress.new([person], Ability.new(user))
+  end
   let(:attribute_labels) { people_list.attribute_labels }
   let(:row) { people_list.data_rows.first }
 
@@ -32,6 +35,15 @@ describe Sww::Export::Tabular::People::PeopleAddress do
 
     it "exports salutation in the language of the person" do
       expect(value_of(:sww_salutation)).to eq "Madame"
+    end
+  end
+
+  context "without show details permission" do
+    let(:user) { people(:no_permissions) }
+
+    it "does not export salutation and gender" do
+      expect(value_of(:sww_salutation)).to eq "fehlende Berechtigung"
+      expect(value_of(:gender)).to eq "fehlende Berechtigung"
     end
   end
 end

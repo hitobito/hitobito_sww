@@ -58,6 +58,8 @@ module HitobitoSww
       Export::Tabular::People::PeopleAddress.prepend Sww::Export::Tabular::People::PeopleAddress
       Export::Tabular::People::PeopleFull.prepend Sww::Export::Tabular::People::PeopleFull
       Export::Tabular::People::PersonRow.prepend Sww::Export::Tabular::People::PersonRow
+      Export::Tabular::People::PersonRow.required_permissions
+        .merge!(gender: :show_details, sww_salutation: :show_details)
       Export::Pdf::Messages::Letter.prepend Sww::Export::Pdf::Messages::Letter
       Export::Pdf::Messages::Letter::Header.prepend Sww::Export::Pdf::Messages::Letter::Header
 
