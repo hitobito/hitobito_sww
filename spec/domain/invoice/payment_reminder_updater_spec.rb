@@ -92,14 +92,14 @@ describe Invoice::PaymentReminderUpdater do
     it "does not update any payment reminder if one is invalid" do
       reminder_1 = create_reminder(invoice_1, level: 1)
       reminder_2 = create_reminder(invoice_1, level: 2)
-      allow_any_instance_of(PaymentReminder).to receive(:valid?) do |reminder|
-        reminder.id == reminder_2.id
-      end
+      validations = 0
+      allow_any_instance_of(PaymentReminder).to receive(:valid?) { (validations += 1) == 1 }
 
       expect do
         described_class.new([invoice_1]).run
       end.to raise_error(ActiveRecord::RecordInvalid)
 
+      expect(validations).to eq 2
       expect(reminder_1.reload.title).to eq "This title is super old"
       expect(reminder_2.reload.title).to eq "This title is super old"
     end
