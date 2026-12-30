@@ -140,6 +140,17 @@ de:
         privacy_link_name: Datenschutzrichtlinie
 
   invoices:
+    payment_reminder_updates:
+      create:
+        success:
+          zero: Alle Mahnungstexte sind bereits aktuell.
+          one: Mahnungstexte von dieser Rechnung aktualisiert.
+          other: Mahnungstexte von %{count} Rechnungen aktualisiert.
+        failure: Mahnungstexte konnten nicht aktualisiert werden.
+    actions_show_sww:
+      update_payment_reminders: Mahnungstexte aktualisieren
+    multiselect_actions_sww:
+      update_payment_reminders: Mahnungstexte aktualisieren
     export:
       tabular:
         evaluation_list:

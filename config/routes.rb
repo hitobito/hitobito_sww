@@ -19,6 +19,7 @@ Rails.application.routes.draw do
           end
         end
       end
+      resource :payment_reminder_update, only: [:create], module: :invoices
     end
   end
 end
