@@ -8,11 +8,6 @@
 require "spec_helper"
 
 describe Event::ParticipationMailer do
-  before do
-    SeedFu.quiet = true
-    SeedFu.seed [Rails.root.join("db", "seeds")]
-  end
-
   let(:person) { people(:berner_wanderer) }
   let(:event) { Fabricate(:event, groups: [group]) }
   let(:participation) { Fabricate(:event_participation, event: event, person: person) }

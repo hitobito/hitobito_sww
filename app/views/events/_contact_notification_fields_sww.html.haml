@@ -1,0 +1,17 @@
+-#  Copyright (c) 2026, Schweizer Wanderwege. This file is part of
+-#  hitobito_sww and licensed under the Affero General Public License version 3
+-#  or later. See the COPYING file at the top-level directory or at
+-#  https://github.com/hitobito/hitobito_sww.
+
+.my-3
+  = f.labeled :additional_notification_emails do
+    %div{data: { controller: "nested-form", "nested-form-assoc-value": "additional_notification_emails", "nested-form-limit-value": Event::MAX_ADDITIONAL_NOTIFICATION_EMAILS }}
+      = f.hidden_field :additional_notification_emails, name: f.field_name(:additional_notification_emails, multiple: true), value: "", id: nil
+      #additional_notification_emails_fields
+        - entry.additional_notification_emails.each do |email|
+          = render "events/additional_notification_email_fields", f: f, email: email
+        %div{data: { "nested-form-target": "target" }}
+      .controls.mt-2
+        = link_to(t("global.associations.add"), "#", data: { action: "nested-form#add" })
+        %template{data: { "nested-form-target": "template" }}
+          = render "events/additional_notification_email_fields", f: f, email: nil

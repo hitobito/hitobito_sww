@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#  Copyright (c) 2012-2025, Schweizer Wanderwege. This file is part of
+#  Copyright (c) 2012-2026, Schweizer Wanderwege. This file is part of
 #  hitobito_sww and licensed under the Affero General Public License version 3
 #  or later. See the COPYING file at the top-level directory or at
 #  https://github.com/hitobito/hitobito_sww.
@@ -64,6 +64,7 @@ module HitobitoSww
 
       Dropdown::PeopleExport.prepend Sww::Dropdown::PeopleExport
       Export::EventParticipationsExportJob.prepend Sww::Export::EventParticipationsExportJob
+      Event::ParticipationNotificationJob.prepend Sww::Event::ParticipationNotificationJob
 
       PaperTrail::VersionAuthorPresenter.prepend Sww::PaperTrail::VersionAuthorPresenter
       GroupDecorator.prepend Sww::GroupDecorator
@@ -82,6 +83,7 @@ module HitobitoSww
       PersonResource.include Sww::PersonResource
       Oauth::ProfilesController.prepend Sww::Oauth::ProfilesController
       GroupsController.permitted_attrs += [:event_sender]
+      EventsController.permitted_attrs += [additional_notification_emails: []]
       PeopleController.prepend Sww::PeopleController
       InvoicesController.permitted_attrs += [:membership_card, :membership_expires_on]
       InvoicesController.sort_mappings.merge!(household_key: "people.household_key")
